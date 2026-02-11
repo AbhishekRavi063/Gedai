@@ -134,3 +134,15 @@ test.py
 test.ipynb
 /validation/*
 /benchmark/*
+
+# Tutorial datasets (downloaded separately; keep PhysioNet path in dataset_paths.py)
+data/ds006095-download/
+
+# Local / backup files (safe to ignore when pushing)
+*.bak
+*~
+.env.local
+.env.*.local
+
+# Cursor / IDE (optional; remove if you want to track)
+.cursor/

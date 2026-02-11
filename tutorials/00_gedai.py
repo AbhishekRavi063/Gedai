@@ -17,9 +17,12 @@ from gedai import Gedai
 from gedai.viz import plot_mne_style_overlay_interactive
 
 # %% Load sample EEG data
+import os
 subjects = [1]  # may vary
 runs = [4, 8, 12]  # may vary
-raw_fnames = eegbci.load_data(subjects, runs, update_path=True)
+# Use explicit path to avoid MNE_DATA configuration issues
+data_path = os.path.expanduser('~/mne_data')
+raw_fnames = eegbci.load_data(subjects, runs, path=data_path, update_path=False)
 raws = [read_raw_edf(f, preload=True) for f in raw_fnames]
 # Concatenate runs from the same subject
 raw = concatenate_raws(raws)
